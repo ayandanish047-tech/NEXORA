@@ -1,0 +1,580 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA helps you discover AI tools, digital skills, online work and technology resources.">
+  <title>NEXORA — Explore Your Digital Universe</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .auth-section {
+      padding: 55px 20px;
+      background: #101018;
+      border-top: 1px solid #29213c;
+      border-bottom: 1px solid #29213c;
+    }
+    .auth-box {
+      max-width: 480px;
+      margin: auto;
+      padding: 30px;
+      background: #181824;
+      border: 1px solid #40305c;
+      border-radius: 18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    }
+    .auth-box h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .auth-box > p {
+      text-align: center;
+      margin-bottom: 22px;
+      color: #aaa;
+    }
+    .auth-box input {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 9px;
+      border: 1px solid #44365d;
+      background: #0d0d15;
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+    .auth-box input:focus {
+      border-color: #a56bff;
+    }
+    .auth-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .auth-actions button {
+      flex: 1;
+      padding: 13px 8px;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      color: white;
+      background: #793de5;
+      font-weight: bold;
+    }
+    .auth-actions button:hover {
+      background: #945cf2;
+    }
+    .auth-actions .secondary-auth {
+      background: #343044;
+    }
+    #authMessage {
+      margin-top: 17px;
+      text-align: center;
+      min-height: 24px;
+      color: #c6a3ff;
+      overflow-wrap: anywhere;
+    }
+    #userPanel {
+      text-align: center;
+    }
+    #userPanel h3 {
+      color: #c6a3ff;
+      margin-bottom: 12px;
+    }
+    #userEmail {
+      overflow-wrap: anywhere;
+      margin-bottom: 18px;
+    }
+    #logoutButton {
+      padding: 12px 28px;
+      background: #793de5;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .auth-tabs button {
+      flex: 1;
+      padding: 11px;
+      background: #292538;
+      color: white;
+      border: 1px solid #493761;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .auth-tabs button.active {
+      background: #793de5;
+    }
+    .auth-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header" id="home">
+  <div class="container nav-container">
+    <a class="logo" href="#home">NEX<span>ORA</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#tools">AI Tools</a>
+      <a href="#jobs">Online Work</a>
+      <a href="#guides">Guides</a>
+      <a href="#articles">Articles</a>
+      <a href="#learn">Learn</a>
+      <a href="#about">About</a>
+      <a href="#account">Account</a>
+    </nav>
+
+    <a class="nav-button" href="#explore">Explore Now ↗</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero container" id="explore">
+  <div class="hero-content">
+    <span class="eyebrow">WELCOME TO YOUR DIGITAL FUTURE</span>
+    <h1>Explore a World of <span>Possibilities.</span></h1>
+    <p>Discover powerful AI tools, learn valuable skills and explore opportunities that help you grow in the digital world.</p>
+
+    <div class="search-box">
+      <input id="siteSearch" type="search"
+        placeholder="Search AI tools, jobs, learning..."
+        aria-label="Search NEXORA">
+      <button id="searchButton" type="button">Search ↗</button>
+    </div>
+    <p id="searchMessage" aria-live="polite"></p>
+
+    <div class="hero-buttons">
+      <a href="#tools" class="button primary">Discover Tools</a>
+      <a href="#about" class="button secondary">About NEXORA</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="orb">N</div>
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <span class="floating-tag tag-one">AI & Technology</span>
+    <span class="floating-tag tag-two">Create Your Future</span>
+  </div>
+</section>
+
+<!-- ACCOUNT SECTION -->
+<section class="auth-section" id="account">
+  <div class="auth-box">
+
+    <div id="authForm">
+      <span class="eyebrow">YOUR NEXORA ACCOUNT</span>
+      <h2>Create Your <span>Account</span></h2>
+      <p>Join NEXORA and explore your digital future.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="showRegister" class="active">Register</button>
+        <button type="button" id="showLogin">Login</button>
+      </div>
+
+      <form id="registerForm">
+        <input id="registerName" type="text"
+          placeholder="Your full name" autocomplete="name" required>
+
+        <input id="registerEmail" type="email"
+          placeholder="Email address" autocomplete="email" required>
+
+        <input id="registerPassword" type="password"
+          placeholder="Password (minimum 6 characters)"
+          autocomplete="new-password" minlength="6" required>
+
+        <button type="submit" class="button primary" style="width:100%">
+          Create Account
+        </button>
+      </form>
+
+      <form id="loginForm" class="auth-hidden">
+        <input id="loginEmail" type="email"
+          placeholder="Email address" autocomplete="email" required>
+
+        <input id="loginPassword" type="password"
+          placeholder="Password" autocomplete="current-password" required>
+
+        <button type="submit" class="button primary" style="width:100%">
+          Login to NEXORA
+        </button>
+      </form>
+
+      <p id="authMessage" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="userPanel" class="auth-hidden">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h2>Your <span>Profile</span></h2>
+      <h3 id="userName">NEXORA User</h3>
+      <p id="userEmail"></p>
+      <button type="button" id="logoutButton">Logout</button>
+      <p id="profileMessage" role="status"></p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section container" id="tools">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">DISCOVER TECHNOLOGY</span>
+      <h2>Explore <span>AI Tools</span></h2>
+    </div>
+    <p>Useful digital resources for your everyday work.</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <article class="info-card searchable" data-keywords="chatgpt writing text content articles ai">
+      <div class="card-icon">✍️</div>
+      <span class="card-number">01 / CREATE</span>
+      <h3>AI Writing</h3>
+      <p>Explore writing assistants for ideas, articles and professional content.</p>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Explore tools ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="canva image photo art design">
+      <div class="card-icon">🎨</div>
+      <span class="card-number">02 / DESIGN</span>
+      <h3>AI Images</h3>
+      <p>Discover creative image generation and visual design platforms.</p>
+      <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Explore tools ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="capcut video editing movie animation">
+      <div class="card-icon">🎬</div>
+      <span class="card-number">03 / VIDEO</span>
+      <h3>AI Video</h3>
+      <p>Find platforms for video editing, animation and creative storytelling.</p>
+      <a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">Explore tools ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="elevenlabs voice audio speech">
+      <div class="card-icon">🎧</div>
+      <span class="card-number">04 / AUDIO</span>
+      <h3>AI Voice</h3>
+      <p>Discover voice, audio and speech creation resources.</p>
+      <a href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer">Explore tools ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="google translate translation language">
+      <div class="card-icon">🌍</div>
+      <span class="card-number">05 / LANGUAGE</span>
+      <h3>Translation</h3>
+      <p>Explore tools that help people communicate across languages.</p>
+      <a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Explore tools ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="notion productivity automation work organization">
+      <div class="card-icon">⚡</div>
+      <span class="card-number">06 / PRODUCTIVITY</span>
+      <h3>Productivity</h3>
+      <p>Discover digital resources to organize tasks and save time.</p>
+      <a href="https://www.notion.com/" target="_blank" rel="noopener noreferrer">Explore tools ↗</a>
+    </article>
+
+  </div>
+  <p class="no-results" id="noResults" hidden>No matching results. Try another search.</p>
+</section>
+
+<section class="section dark-section" id="jobs">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR NEXT OPPORTUNITY</span>
+        <h2>Explore <span>Online Work</span></h2>
+      </div>
+      <p>Learn about digital careers and independent work.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <article class="info-card searchable" data-keywords="fiverr freelance jobs design writing">
+        <div class="card-icon">💻</div>
+        <h3>Freelancing</h3>
+        <p>Learn about independent work, client projects and building a portfolio.</p>
+        <a href="https://www.fiverr.com/" target="_blank" rel="noopener noreferrer">Visit Fiverr ↗</a>
+      </article>
+
+      <article class="info-card searchable" data-keywords="remote jobs employment career">
+        <div class="card-icon">🌐</div>
+        <h3>Remote Careers</h3>
+        <p>Explore remote job opportunities and skills for digital workplaces.</p>
+        <a href="https://remoteok.com/" target="_blank" rel="noopener noreferrer">Explore jobs ↗</a>
+      </article>
+
+      <article class="info-card searchable" data-keywords="linkedin professional network jobs">
+        <div class="card-icon">🚀</div>
+        <h3>Professional Growth</h3>
+        <p>Discover professional connections and career resources.</p>
+        <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">Explore careers ↗</a>
+      </article>
+
+    </div>
+
+    <p class="notice">Always check eligibility, payment availability and job requirements before applying.</p>
+  </div>
+</section>
+
+<section class="section container" id="guides">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">GROW YOUR KNOWLEDGE</span>
+      <h2>Free Learning <span>Guides</span></h2>
+    </div>
+    <p>Practical knowledge to help you build your digital future.</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <article class="info-card searchable" data-keywords="artificial intelligence ai beginner learning">
+      <div class="card-icon">🤖</div>
+      <span class="card-number">GUIDE 01</span>
+      <h3>Learn Artificial Intelligence</h3>
+      <p>Understand AI basics and discover how to use AI tools in everyday work.</p>
+      <a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="online income freelancing fiverr remote work">
+      <div class="card-icon">💰</div>
+      <span class="card-number">GUIDE 02</span>
+      <h3>Learn Online Freelancing</h3>
+      <p>Discover freelance skills, portfolio building and how to find clients.</p>
+      <a href="https://www.fiverr.com/learn" target="_blank" rel="noopener noreferrer">Explore Guide ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="web development html css javascript coding">
+      <div class="card-icon">💻</div>
+      <span class="card-number">GUIDE 03</span>
+      <h3>Learn Web Development</h3>
+      <p>Start learning HTML, CSS and JavaScript to build your own websites.</p>
+      <a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="section container" id="learn">
+  <div class="learning-banner">
+    <div>
+      <span class="eyebrow">KNOWLEDGE IS POWER</span>
+      <h2>Learn Today.<br><span>Grow Tomorrow.</span></h2>
+      <p>Build your knowledge in technology, design, AI and digital business. Start with free learning resources.</p>
+      <a class="button primary" href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Learn for Free ↗</a>
+    </div>
+    <div class="learning-art">✦</div>
+  </div>
+</section>
+
+<section class="section container" id="articles">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">FRESH IDEAS & KNOWLEDGE</span>
+      <h2>Latest <span>Articles</span></h2>
+    </div>
+    <p>Explore useful ideas, technology news and digital knowledge.</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <article class="info-card searchable" data-keywords="ai artificial intelligence future technology">
+      <div class="card-icon">🧠</div>
+      <span class="card-number">TECHNOLOGY</span>
+      <h3>How AI Is Changing the World</h3>
+      <p>Discover how artificial intelligence is changing education, business and everyday life.</p>
+      <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">Read More ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="digital skills career future learning">
+      <div class="card-icon">📚</div>
+      <span class="card-number">EDUCATION</span>
+      <h3>5 Digital Skills Worth Learning</h3>
+      <p>Explore useful digital skills that can help you develop your career.</p>
+      <a href="https://grow.google/intl/en/" target="_blank" rel="noopener noreferrer">Explore Skills ↗</a>
+    </article>
+
+    <article class="info-card searchable" data-keywords="website business online entrepreneurship">
+      <div class="card-icon">🌍</div>
+      <span class="card-number">DIGITAL BUSINESS</span>
+      <h3>Starting Your First Website</h3>
+      <p>Learn the basic steps involved in creating your first website.</p>
+      <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">Read Guide ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="section container" id="about">
+  <div class="about-box">
+    <span class="eyebrow">ABOUT NEXORA</span>
+    <h2>A World of <span>Possibilities.</span></h2>
+    <p>NEXORA is a digital discovery platform designed to help people explore AI resources, develop valuable skills and learn about online opportunities.</p>
+    <p>Our mission is to make useful digital knowledge easier to discover and understand.</p>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="newsletter">
+    <span class="eyebrow">STAY CONNECTED</span>
+    <h2>Keep Exploring.</h2>
+    <p>Discover new tools and opportunities as NEXORA grows.</p>
+    <a href="mailto:contact@nexora.example" class="button primary">Contact NEXORA ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="logo" href="#home">NEX<span>ORA</span></a>
+    <p>Explore. Create. Grow.</p>
+    <p>© 2026 NEXORA. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script type="module">
+  import {
+    auth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    updateProfile
+  } from "./firebase.js";
+
+  const authForm = document.getElementById("authForm");
+  const userPanel = document.getElementById("userPanel");
+  const registerForm = document.getElementById("registerForm");
+  const loginForm = document.getElementById("loginForm");
+  const authMessage = document.getElementById("authMessage");
+  const profileMessage = document.getElementById("profileMessage");
+
+  const showRegister = document.getElementById("showRegister");
+  const showLogin = document.getElementById("showLogin");
+
+  function setMessage(message, isError = false) {
+    authMessage.textContent = message;
+    authMessage.style.color = isError ? "#ff7777" : "#c6a3ff";
+  }
+
+  function friendlyError(error) {
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered. Please login.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Password must contain at least 6 characters.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/user-not-found": "No account found. Please register first.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/too-many-requests": "Too many attempts. Please try again later.",
+      "auth/network-request-failed": "Network error. Check your internet connection.",
+      "auth/unauthorized-domain": "This website domain is not authorized in Firebase."
+    };
+
+    return messages[error.code] || "Something went wrong: " + error.message;
+  }
+
+  showRegister.addEventListener("click", () => {
+    registerForm.classList.remove("auth-hidden");
+    loginForm.classList.add("auth-hidden");
+    showRegister.classList.add("active");
+    showLogin.classList.remove("active");
+    setMessage("");
+  });
+
+  showLogin.addEventListener("click", () => {
+    loginForm.classList.remove("auth-hidden");
+    registerForm.classList.add("auth-hidden");
+    showLogin.classList.add("active");
+    showRegister.classList.remove("active");
+    setMessage("");
+  });
+
+  registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    if (!name) {
+      setMessage("Please enter your name.", true);
+      return;
+    }
+
+    setMessage("Creating your account...");
+
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: name });
+      setMessage("Account created successfully!");
+      registerForm.reset();
+    } catch (error) {
+      setMessage(friendlyError(error), true);
+    }
+  });
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    setMessage("Logging in...");
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      loginForm.reset();
+      setMessage("Login successful!");
+    } catch (error) {
+      setMessage(friendlyError(error), true);
+    }
+  });
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    profileMessage.textContent = "Logging out...";
+
+    try {
+      await signOut(auth);
+      profileMessage.textContent = "";
+      setMessage("You have logged out.");
+    } catch (error) {
+      profileMessage.textContent = friendlyError(error);
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      authForm.classList.add("auth-hidden");
+      userPanel.classList.remove("auth-hidden");
+
+      document.getElementById("userName").textContent =
+        user.displayName || "NEXORA User";
+
+      document.getElementById("userEmail").textContent =
+        user.email || "";
+    } else {
+      authForm.classList.remove("auth-hidden");
+      userPanel.classList.add("auth-hidden");
+    }
+  });
+</script>
+
+</body>
+</html>
+```
