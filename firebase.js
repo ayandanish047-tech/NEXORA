@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getAuth,
@@ -10,7 +9,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBD9NCfLTtH-ZyKVKxBTk2Qr_sxc9tj1b0",
+  apiKey: "AIzaSyBD9NCfLTtH-ZyKVKXBTk2Qr_sxc9tj1b0",
   authDomain: "nexora-aa341.firebaseapp.com",
   projectId: "nexora-aa341",
   storageBucket: "nexora-aa341.firebasestorage.app",
